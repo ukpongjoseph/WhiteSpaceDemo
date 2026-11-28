@@ -18,27 +18,18 @@ export const animationKeyframe = keyframes`
     to {opacity : 1; transform : translateY(0);}
 `
 
-export const buttonColors = {
-    "normal": '#4F9CF9',
-    "login": '#FFE492'
-}
-
-export const cardColor = {
-    'background': '#043873',
-    'innerCard': '#C4DEFD',
-    'clientCard': '#4F9CF9'
-}
-
 export const commonStyleProperties = {
     width: {
-        xs: "95%",
-        md: "90%",
-        lg: "80%"
+        mobile:  "95%",
+        tablet : "95%",
+        laptop : "95%",
+        desktop : "95%",
+        largerDesktop: "80%"
     },
     marginX: "auto",
 }
 
 export const buttonStyles:React.CSSProperties = {
     textTransform : "none",
-    borderRadius : "10px",
+    borderRadius : "5px",
 }

@@ -1,5 +1,5 @@
 import './App.css'
-import { Box, CssBaseline } from '@mui/material'
+import { Box } from '@mui/material'
 import Nav from './components/Nav'
 import { navLinks } from './data'
 import { commonStyleProperties } from './styles'
@@ -17,8 +17,6 @@ function App() {
         marginX : "auto",
         minHeight : "100vh"
       }}>
-        {/* removes browser defaults */}
-        <CssBaseline/>
         <Nav data={navLinks} style={commonStyleProperties}/>
       </Box>
     </>
