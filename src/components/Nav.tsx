@@ -31,7 +31,7 @@ type screenBreakPoint =
 
 export default function Nav({ data, style }: NavProps) {
 
-    
+
   // resolves breakPoint from screensize
   const handleScreenType: (size: number) => screenBreakPoint = (
     screenSize: number,
@@ -68,6 +68,7 @@ export default function Nav({ data, style }: NavProps) {
       });
     };
   }, [screenType]);
+
   return (
     <>
       <Box
@@ -78,13 +79,15 @@ export default function Nav({ data, style }: NavProps) {
         }}
       >
         <Box
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            py: 2,
-            ...style,
-          }}
+          sx={[
+            {
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                py: 2,
+            },
+            ...(Array.isArray(style)?style :[style])
+          ]}
         >
           <Box component="span">
             <Box component="img" src={logo} />
@@ -104,7 +107,7 @@ export default function Nav({ data, style }: NavProps) {
                 }}
               >
                 {data.map((link) => (
-                  <Box key={link.text}>
+                  <Box key={link.text} sx={{display : "flex", alignItems : "center"}}>
                     <Box
                       sx={{
                         display: "flex",
@@ -112,11 +115,11 @@ export default function Nav({ data, style }: NavProps) {
                         justifyContent: "center",
                         px: 1,
                       }}
-                      component={"p"}
+                      component={"div"}
                     >
                       <Typography
-                        sx={{ color: textColors.whiteVariant }}
-                        variant="customBody"
+                        sx={{ color: textColors.whiteVariant, fontFamily : "'DM Sans', sans-serif"}}
+                        variant="subtitle2"
                       >
                         {link.text}
                       </Typography>

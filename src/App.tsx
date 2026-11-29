@@ -1,8 +1,10 @@
 import './App.css'
 import { Box } from '@mui/material'
 import Nav from './components/Nav'
-import { navLinks } from './data'
+import { hero, navLinks } from './data'
 import { commonStyleProperties } from './styles'
+import StaggeredWrapper from './StaggeredWrapper'
+import Hero from './components/Hero'
 
 
 function App() {
@@ -12,12 +14,12 @@ function App() {
       <Box component="div" sx={{
         display : "flex",
         flexDirection : "column",
-        gap : 2,
         maxWidth : "100vw",
         marginX : "auto",
         minHeight : "100vh"
       }}>
-        <Nav data={navLinks} style={commonStyleProperties}/>
+        <StaggeredWrapper component={<Nav data={navLinks} style={commonStyleProperties}/>}/>
+        <StaggeredWrapper component={<Hero data={hero} style={commonStyleProperties}/>} delay={200}/>
       </Box>
     </>
   )

@@ -1,4 +1,5 @@
-import type { ThemeOptions } from "@mui/material/styles";
+import type { Breakpoints, ThemeOptions } from "@mui/material/styles";
+import { unstable_createBreakpoints as createBreakpoints} from "@mui/material/styles";
 declare module '@mui/material/styles' {
   interface BreakpointOverrides {
     xs: false;
@@ -17,12 +18,12 @@ declare module '@mui/material/styles' {
   }
 }
 
-export const appBreakPoints : ThemeOptions["breakpoints"] = {
+export const appBreakPoints : Breakpoints = createBreakpoints({
     values : {
         mobile : 0,
         tablet : 600,
-        laptop : 1150,
-        desktop : 1440,
-        largerDesktop : 1920
+        laptop : 1000,
+        desktop : 1400,
+        largerDesktop : 1800
     }
-}
+})

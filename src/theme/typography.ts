@@ -1,5 +1,6 @@
-import type { ThemeOptions } from "@mui/material";
+import { useTheme, type ThemeOptions } from "@mui/material";
 import type React from "react";
+import { appBreakPoints } from "./breakpoint";
 
 declare module "@mui/material/styles" {
   interface TypographyVariants {
@@ -22,6 +23,7 @@ declare module "@mui/material/Typography" {
   }
 }
 
+
 export const whitespaceTypography: ThemeOptions["typography"] = {
   fontFamily: [
     "Inter",
@@ -30,9 +32,26 @@ export const whitespaceTypography: ThemeOptions["typography"] = {
     '"Segoe UI"',
     "Roboto",
     "sans-serif",
+    "DM Sans",
   ].join(","),
-  h1: { fontSize: "4.5rem", fontWeight: "bold", lineHeight: "normal" },
-  h2: { fontSize: "4.0rem", fontWeight: "bold", lineHeight: "normal" },
+  h1: {
+    fontSize: "4.5rem",
+    fontWeight: "bold",
+    lineHeight: "normal",
+  },
+  h2: {
+    [appBreakPoints?.down('tablet')] : {
+      fontSize: "2.25rem",
+    },
+    [appBreakPoints?.between('tablet', 'laptop')] : {
+      fontSize: "3.375rem",
+    }, 
+    [appBreakPoints?.between('desktop','largerDesktop')] : {
+      fontSize: "4.5rem",
+    },
+    fontWeight: "bold", 
+    lineHeight: "normal"
+   },
   h3: { fontSize: "3.0rem", fontWeight: "bold", lineHeight: "normal" },
   h4: { fontSize: "2.25rem", fontWeight: "bold", lineHeight: "normal" },
   h5: { fontSize: "1.75rem", fontWeight: 600, lineHeight: "2.25rem" },
@@ -40,8 +59,9 @@ export const whitespaceTypography: ThemeOptions["typography"] = {
   subtitle1: { fontSize: "1.5rem", lineHeight: "2.25rem", fontWeight: 600 },
   subtitle2: { fontSize: "1.125rem", lineHeight: "1.4375rem", fontWeight: 500 },
   body1: { fontSize: "1.125rem", lineHeight: "normal", fontWeight: "bold" },
-  customBody: { fontSize: "1.125rem", lineHeight: "normal", fontWeight : 500 },
+  customBody: { fontSize: "1.125rem", lineHeight: "normal", fontWeight: 500 },
   body2: { fontSize: "1.125rem", lineHeight: "1.875rem", fontWeight: 400 },
   caption: { fontSize: "1.0rem", lineHeight: "normal", fontWeight: 500 },
   overline: { fontSize: "1.0rem", lineHeight: "1.25rem", fontWeight: 400 },
+  button : {textTransform : "none", fontWeight : 500, fontSize : "1.125rem", lineHeight : "1.4375rem"}
 };

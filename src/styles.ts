@@ -31,5 +31,5 @@ export const commonStyleProperties = {
 
 export const buttonStyles:React.CSSProperties = {
     textTransform : "none",
-    borderRadius : "5px",
+    borderRadius : "10px",
 }
