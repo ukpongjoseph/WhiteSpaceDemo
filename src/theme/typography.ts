@@ -1,4 +1,4 @@
-import { useTheme, type ThemeOptions } from "@mui/material";
+import { type ThemeOptions } from "@mui/material";
 import type React from "react";
 import { appBreakPoints } from "./breakpoint";
 

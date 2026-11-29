@@ -1,4 +1,4 @@
-import type { Breakpoints, ThemeOptions } from "@mui/material/styles";
+import type { Breakpoints} from "@mui/material/styles";
 import { unstable_createBreakpoints as createBreakpoints} from "@mui/material/styles";
 declare module '@mui/material/styles' {
   interface BreakpointOverrides {
