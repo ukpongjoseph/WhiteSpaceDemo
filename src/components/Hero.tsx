@@ -17,13 +17,14 @@ type HeroProps = {
     marginX: string;
   };
   reverse?: boolean;
+  hasBackground?: boolean
 };
 
-export default function Hero({ data, style, reverse = false }: HeroProps) {
+export default function Hero({ data, style, reverse = false, hasBackground=false }: HeroProps) {
   return (
     <Box
       sx={{
-        backgroundColor: cardColor.background,
+        backgroundColor: hasBackground?cardColor.background:textColors.whiteVariant,
         py: "5rem",
       }}
     >
@@ -43,7 +44,7 @@ export default function Hero({ data, style, reverse = false }: HeroProps) {
       >
         <Box
           sx={{
-            color: textColors.whiteVariant,
+            color: hasBackground?textColors.whiteVariant:textColors.blackVariant,
             display : "flex",
             flexDirection : "column",
             justifyContent : "center",

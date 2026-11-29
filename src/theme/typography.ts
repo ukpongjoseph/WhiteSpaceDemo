@@ -23,7 +23,6 @@ declare module "@mui/material/Typography" {
   }
 }
 
-
 export const whitespaceTypography: ThemeOptions["typography"] = {
   fontFamily: [
     "Inter",
@@ -35,23 +34,37 @@ export const whitespaceTypography: ThemeOptions["typography"] = {
     "DM Sans",
   ].join(","),
   h1: {
-    fontSize: "4.5rem",
+    [appBreakPoints?.down("tablet")]: {
+      fontSize: "2.25rem",
+    },
+    [appBreakPoints?.between("tablet", "laptop")]: {
+      fontSize: "3.375rem",
+    },
+    [appBreakPoints?.only("laptop")]: {
+      fontSize: "4.0rem",
+    },
+    [appBreakPoints?.only("desktop")]: {
+      fontSize: "4.5rem",
+    },
+    [appBreakPoints?.only("largerDesktop")]: {
+      fontSize: "4.0rem",
+    },
     fontWeight: "bold",
     lineHeight: "normal",
   },
   h2: {
-    [appBreakPoints?.down('tablet')] : {
+    [appBreakPoints?.down("tablet")]: {
       fontSize: "2.25rem",
     },
-    [appBreakPoints?.between('tablet', 'laptop')] : {
+    [appBreakPoints?.between("tablet", "laptop")]: {
       fontSize: "3.375rem",
-    }, 
-    [appBreakPoints?.between('desktop','largerDesktop')] : {
-      fontSize: "4.5rem",
     },
-    fontWeight: "bold", 
-    lineHeight: "normal"
-   },
+    [appBreakPoints?.between("desktop", "largerDesktop")]: {
+      fontSize: "4.0rem",
+    },
+    fontWeight: "bold",
+    lineHeight: "normal",
+  },
   h3: { fontSize: "3.0rem", fontWeight: "bold", lineHeight: "normal" },
   h4: { fontSize: "2.25rem", fontWeight: "bold", lineHeight: "normal" },
   h5: { fontSize: "1.75rem", fontWeight: 600, lineHeight: "2.25rem" },
@@ -63,5 +76,10 @@ export const whitespaceTypography: ThemeOptions["typography"] = {
   body2: { fontSize: "1.125rem", lineHeight: "1.875rem", fontWeight: 400 },
   caption: { fontSize: "1.0rem", lineHeight: "normal", fontWeight: 500 },
   overline: { fontSize: "1.0rem", lineHeight: "1.25rem", fontWeight: 400 },
-  button : {textTransform : "none", fontWeight : 500, fontSize : "1.125rem", lineHeight : "1.4375rem"}
+  button: {
+    textTransform: "none",
+    fontWeight: 500,
+    fontSize: "1.125rem",
+    lineHeight: "1.4375rem",
+  },
 };
