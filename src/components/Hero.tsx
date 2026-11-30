@@ -78,10 +78,10 @@ export default function Hero({ data, style, reverse = false, hasBackground=false
         <Box
           sx={{
             height: {
-              mobile: "190px",
-              tablet: "370px",
-              laptop: "380px",
-              dekstop: "450px",
+              mobile: "240px",
+              tablet: "470px",
+              laptop: "480px",
+              dekstop: "550px",
               largerDestop: "550px",
             },
             backgroundColor: cardColor.innerCard,

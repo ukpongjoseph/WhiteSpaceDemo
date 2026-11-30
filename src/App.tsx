@@ -1,10 +1,12 @@
 import './App.css'
 import { Box } from '@mui/material'
 import Nav from './components/Nav'
-import { hero, navLinks, project } from './data'
+import { hero, navLinks, project, work, extension, customize } from './data'
 import { commonStyleProperties } from './styles'
 import StaggeredWrapper from './StaggeredWrapper'
 import Hero from './components/Hero'
+import ImagedHero from './components/ImagedHero'
+import workTogether from  '../src/assets/Work Together Image.png'
 
 
 function App() {
@@ -21,9 +23,13 @@ function App() {
         <StaggeredWrapper component={<Nav data={navLinks} style={commonStyleProperties}/>}/>
         <StaggeredWrapper component={<Hero data={hero} style={commonStyleProperties} hasBackground={true}/>} delay={200}/>
         <StaggeredWrapper component={<Hero data={project} style={commonStyleProperties}/>} delay={300}/>
+        <StaggeredWrapper component={<ImagedHero data={work} style={commonStyleProperties} image={workTogether}/>} delay={400}/>
+        <StaggeredWrapper component={<Hero data={extension} style={commonStyleProperties} hasBackground={true}/>} delay={500}/>
+        <StaggeredWrapper component={<Hero data={customize} style={commonStyleProperties}  reverse/>} delay={600}/>
       </Box>
     </>
   )
 }
 
 export default App
+

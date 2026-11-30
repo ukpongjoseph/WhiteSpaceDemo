@@ -12,10 +12,8 @@ export default function StaggeredWrapper({component : Component, delay=0} : Stag
     return (
         <>
             <Box component = 'div' sx={{
-                // ...style,
                 animation : `${animationKeyframe} 0.5s ease ${delay}ms both`,
             }}>
-                {/* <Component/> */}
                 {Component}
             </Box>
         </>

@@ -10,6 +10,7 @@ import '@fontsource/inter/300.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/700.css';
+import ScrollRefreshComponent from "./ScrollRefreshComponent.tsx";
 
 
 createRoot(document.getElementById("root")!).render(
@@ -17,7 +18,7 @@ createRoot(document.getElementById("root")!).render(
     <ThemeProvider theme={appTheme}>
       {/* removes browser defaults */}
       <CssBaseline />
-      <App />
+      <ScrollRefreshComponent component={<App />}/>
     </ThemeProvider>
   </StrictMode>,
 );
