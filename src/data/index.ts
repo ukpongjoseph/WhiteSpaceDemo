@@ -53,7 +53,7 @@ export const customize: cardCommon = {
 export const plan: cardCommon = {
   title: "Choose Your Plan",
   subtitle:
-    "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Optio numquam quos odio nam vero alias soluta iure nostrum. Quisquam, et.Lorem, ipsum dolor sit amet consectetur adipisicing elit.",
+    "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Optio numquam quos odio nam vero alias soluta iure nostrum. Quisquam, et.Lorem, ipsum dolor sit amet",
 };
 
 export const plans: planType[] = [

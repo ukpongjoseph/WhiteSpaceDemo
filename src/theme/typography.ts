@@ -75,7 +75,7 @@ export const whitespaceTypography: ThemeOptions["typography"] = {
   customBody: { fontSize: "1.125rem", lineHeight: "normal", fontWeight: 500 },
   body2: { fontSize: "1.125rem", lineHeight: "1.875rem", fontWeight: 400 },
   caption: { fontSize: "1.0rem", lineHeight: "normal", fontWeight: 500 },
-  overline: { fontSize: "1.0rem", lineHeight: "1.25rem", fontWeight: 400 },
+  overline: { fontSize: "1.0rem", lineHeight: "1.25rem", fontWeight: 400, textTransform : "none" },
   button: {
     textTransform: "none",
     fontWeight: 500,

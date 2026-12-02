@@ -8,7 +8,8 @@ export const buttonColors = {
 export const cardColor = {
     'background': '#043873',
     'innerCard': '#C4DEFD',
-    'clientCard': '#4F9CF9'
+    'clientCard': '#4F9CF9',
+    'plainCard' : '#FFFFFF'
 }
 
 export const textColors = {
