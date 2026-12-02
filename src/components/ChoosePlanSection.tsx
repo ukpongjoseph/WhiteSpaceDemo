@@ -28,7 +28,7 @@ export default function ChoosePlanSection({titleData, plan, style} : ChoosePlanS
                 mobile : 10,
                 laptop : 15
             },
-            gap : 5
+            gap : 7
         }}>
             <Box sx={{
                 textAlign : "center",

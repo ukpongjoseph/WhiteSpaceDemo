@@ -10,7 +10,7 @@ type CarouselItemProp={
 }
 
 export default function CarouselItem({data} : CarouselItemProp){
-    const [isActive, setIsActive] = useState<Boolean>(false)
+    const [isActive, setIsActive] = useState<Boolean>(true)
     return (
         <Box sx={{
             display : "flex",
@@ -20,9 +20,10 @@ export default function CarouselItem({data} : CarouselItemProp){
             border : `2px solid ${isActive?cardColor.background:buttonColors.login}`,
             borderRadius : '10px',
             '&:hover':{
-                backgroundColor : isActive?cardColor.background:cardColor.plainCard
+                backgroundColor : isActive?cardColor.background:cardColor.plainCard,
+                transform : isActive?'scaleY(1.2)':null
             },
-            p : 4
+            p : 4,
         }}>
             <Box sx={{
                 display : "flex",
