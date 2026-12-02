@@ -40,8 +40,10 @@ export default function CarouselItem({data} : CarouselItemProp){
             }}>
                 {
                     data.planFeatures.map((plan)=>
-                    <Typography variant="overline" sx={{display:"flex", gap : 1, alignItems : "center"}}>
-                        <TaskAltIcon/>
+                    <Typography variant="overline" sx={{display:"flex", gap : 1, alignItems : "center", color : isActive ? textColors.whiteVariant : textColors.blackVariant}}>
+                        <TaskAltIcon sx={{
+                            color : isActive ? textColors.activePlanVariant : textColors.blackVariant
+                        }}/>
                         {plan.text}
                     </Typography>)
                 }
