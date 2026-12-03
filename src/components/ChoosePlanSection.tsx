@@ -72,6 +72,7 @@ export default function ChoosePlanSection({ titleData, purchasePlans, style }: C
             </Box>
             <Box ref={emblaRef} sx={{
                 width: "100%",
+                px :2
             }}>
                 <Box sx={{
                     display: "flex",
