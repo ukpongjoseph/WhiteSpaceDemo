@@ -28,7 +28,7 @@ export default function CarouselItem({ data, isActive, onClick }: CarouselItemPr
             tablet : "0%"
           },
           flex : {
-            mobile : "0 0 80%",
+            mobile : "0 0 100%",
             tablet : "0 0 60%",
             laptop : "0 0 30%",
           },
