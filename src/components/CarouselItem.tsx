@@ -1,25 +1,38 @@
 import { Box, Button, Typography } from "@mui/material";
 import type { planType } from "../types";
-import { useState } from "react";
 import { buttonColors, cardColor, textColors } from "../theme/palette";
 import { buttonStyles } from "../styles";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 
 type CarouselItemProp = {
-  data: planType;
+  data: planType,
+  onClick? : ()=>void,
+  isActive:boolean
 };
 
-export default function CarouselItem({ data }: CarouselItemProp) {
-  const [isActive, setIsActive] = useState<Boolean>(true);
+export default function CarouselItem({ data, isActive, onClick }: CarouselItemProp) {
+  const borderRadius=17;
   return (
     <Box
+    onClick={onClick}
       sx={{
-        "&:hover": {
           backgroundColor: isActive
             ? cardColor.background
             : cardColor.plainCard,
           transform: isActive ? "scaleY(1.2)" : null,
-        },
+          transition: "all 0.3s ease-in-out",
+          border: `2px solid ${isActive ? cardColor.background : buttonColors.login}`,
+          borderRadius: isActive?`${borderRadius}px`:`${borderRadius/1.2}px`,
+          minWidth : {
+            laptop : "0%",
+            tablet : "0%"
+          },
+          flex : {
+            mobile : "0 0 80%",
+            tablet : "0 0 60%",
+            laptop : "0 0 30%",
+          },
+          marginX : 'auto',
       }}
     >
       <Box
@@ -28,9 +41,8 @@ export default function CarouselItem({ data }: CarouselItemProp) {
           flex: 1,
           flexDirection: "column",
           gap: 2,
-          border: `2px solid ${isActive ? cardColor.background : buttonColors.login}`,
-          borderRadius: "10px",
           p: 4,
+          transform : isActive ? 'scaleY(0.85)':null
         }}
       >
         <Box

@@ -1,4 +1,5 @@
 import type { SvgIconComponent } from "@mui/icons-material"
+import type { statePlanType } from "../components/ChoosePlanSection"
 
 export type linkList = {
     startIcon? : SvgIconComponent,
@@ -14,7 +15,7 @@ export type cardCommon = {
 }
 
 export type planType = {
-    plan : string,
+    plan : statePlanType,
     price : number,
     planDescription : string,
     planFeatures : linkList[],

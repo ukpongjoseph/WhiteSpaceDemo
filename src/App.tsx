@@ -27,7 +27,7 @@ function App() {
         <StaggeredWrapper component={<ImagedHero data={work} style={commonStyleProperties} image={workTogether}/>} delay={400}/>
         <StaggeredWrapper component={<Hero data={extension} style={commonStyleProperties} hasBackground={true}/>} delay={500}/>
         <StaggeredWrapper component={<Hero data={customize} style={commonStyleProperties}  reverse/>} delay={600}/>
-        <StaggeredWrapper component={<ChoosePlanSection titleData={plan} plan={plans} style={commonStyleProperties}/>} delay={700}/>
+        <StaggeredWrapper component={<ChoosePlanSection titleData={plan} purchasePlans={plans} style={commonStyleProperties}/>} delay={700}/>
       </Box>
     </>
   )

@@ -58,7 +58,7 @@ export const plan: cardCommon = {
 
 export const plans: planType[] = [
   {
-    plan: "Free",
+    plan: 'Free',
     price: 0,
     planDescription: "Capture ideas and find them quickly",
     planFeatures: [
@@ -72,7 +72,7 @@ export const plans: planType[] = [
     actionLabel: "Get Started",
   },
   {
-    plan: "Personal",
+    plan: 'Personal',
     price: 11.99,
     planDescription: "Keep family and home on track",
     planFeatures: [
@@ -86,7 +86,7 @@ export const plans: planType[] = [
     actionLabel: "Get Started",
   },
   {
-    plan: "Organization",
+    plan: 'Organization',
     price: 49.99,
     planDescription: "Capture ideas and find them quickly",
     planFeatures: [

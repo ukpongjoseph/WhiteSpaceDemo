@@ -1,55 +1,88 @@
 import { Box, Typography } from "@mui/material"
 import type { cardCommon, planType } from "../types"
 import CarouselItem from "./CarouselItem";
-import { cardColor } from "../theme/palette";
+import { useState } from "react";
+
+import type { EmblaOptionsType } from 'embla-carousel'
+
+import useEmblaCarousel from 'embla-carousel-react'
 
 type ChoosePlanSectionProps = {
-    titleData : cardCommon,
-    plan : planType[],
+    titleData: cardCommon,
+    purchasePlans: planType[],
     style?: {
         width: {
-        mobile?: string;
-        tablet?: string;
-        laptop?: string;
-        desktop?: string;
-        largerDesktop?: string;
+            mobile?: string;
+            tablet?: string;
+            laptop?: string;
+            desktop?: string;
+            largerDesktop?: string;
         };
-    marginX: string;
+        marginX: string;
     };
 }
 
-export default function ChoosePlanSection({titleData, plan, style} : ChoosePlanSectionProps){
+export type statePlanType = 'Free' | 'Personal' | 'Organization'
+
+export default function ChoosePlanSection({ titleData, purchasePlans, style }: ChoosePlanSectionProps) {
+    const [activePlan, setActivePlan] = useState<statePlanType>('Personal')
+    const handleWindowSize: (windowSize: number) => boolean = (windowSize: number) => {
+        if(windowSize < 1000){
+            return true
+        }else{
+            return false
+        }
+    }
+    const [isLowerThanLaptop] = useState<boolean>(handleWindowSize(window.innerWidth))
+    const emblaCarouselOptions:EmblaOptionsType={
+        active : isLowerThanLaptop,
+        loop : isLowerThanLaptop,
+    }
+    const [emblaRef] = useEmblaCarousel(emblaCarouselOptions)
     return (
         <Box sx={{
             ...style,
-            display : "flex",
-            flexDirection : "column",
-            py : {
-                mobile : 10,
-                laptop : 15
+            display: "flex",
+            flexDirection: "column",
+            py: {
+                mobile: 10,
+                laptop: 15
             },
-            gap : 7
+            gap: {
+                mobile: 8,
+                tablet: 12,
+                laptop: 15
+            },
+            overflowY: "hidden",
         }}>
             <Box sx={{
-                textAlign : "center",
-                display : "flex",
-                flexDirection : "column",
-                alignItems : "center",
-                marginX : "auto",
-                gap : 5
+                textAlign: "center",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                marginX: "auto",
+                gap: 5
             }}>
                 <Typography variant="h1">{titleData.title}</Typography>
                 <Typography variant="body2" sx={{
-                    width : {
-                        largerDesktop : '85%',
+                    width: {
+                        largerDesktop: '85%',
                     }
                 }}>{titleData.subtitle}</Typography>
             </Box>
-            <Box sx={{
-                display : "flex",
-                gap : 3
+            <Box ref={emblaRef} sx={{
+                width: "100%",
             }}>
-                {plan.map((p)=><CarouselItem data={p}/>)}
+                <Box sx={{
+                    display: "flex",
+                    gap: 3,
+                }}>
+                    {
+                        purchasePlans.map((plan) => (
+                            <CarouselItem isActive={activePlan === plan.plan} data={plan} onClick={() => setActivePlan(plan.plan)} />
+                        ))
+                    }
+                </Box>
             </Box>
         </Box>
     )
