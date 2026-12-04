@@ -56,7 +56,7 @@ export default function ImagedHero({ reverse = false, image, data, style, hasBac
                 }} component={"span"}>
                     <Box sx={{
                         width : {
-                            mobile : "80%",
+                            mobile : imageBigger ? "100%" : "80%",
                             tablet : "65%",
                             laptop : imageBigger ? "100%" : "80%",
                         },
