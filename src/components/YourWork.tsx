@@ -38,17 +38,22 @@ export default function YourWork({ data, style }: YourWorkProps) {
                         mobile: "start",
                         desktop: "center"
                     },
-                    gap: 3,
+                    gap: {
+                        mobile: 5,
+                    },
                     marginX: {
                         desktop: "auto"
                     },
                     textAlign: {
                         desktop: "center"
                     },
-                    py: 5
+                    py: {
+                        mobile: 10,
+                        desktop: 15
+                    }
                 }}>
-                    <Typography>{data.title}</Typography>
-                    <Typography>{data.subtitle}</Typography>
+                    <Typography variant="h2">{data.title}</Typography>
+                    <Typography variant="body2">{data.subtitle}</Typography>
                     <Button sx={{ color: textColors.whiteVariant, ...buttonStyles, backgroundColor: buttonColors.normal, py: 2, px: 4, '&:hover' : buttonEffectOnHover  }}>{data.actionLabel} <ArrowForward sx={{ color: textColors.whiteVariant }} /></Button>
                 </Box>
             </Box>
