@@ -1,13 +1,14 @@
 import './App.css'
 import { Box } from '@mui/material'
 import Nav from './components/Nav'
-import { hero, navLinks, project, work, extension, customize, plans, plan, everywhere, percent } from './data'
+import { hero, navLinks, project, work, extension, customize, plans, plan, everywhere, percent, favorite } from './data'
 import { commonStyleProperties } from './styles'
 import StaggeredWrapper from './StaggeredWrapper'
 import Hero from './components/Hero'
 import ImagedHero from './components/ImagedHero'
 import YourWork from './components/YourWork'
 import workTogether from '../src/assets/Work Together Image.png'
+import apps from '../src/assets/Apps.png'
 import element from '../src/assets/Element.png'
 import ChoosePlanSection from './components/ChoosePlanSection'
 
@@ -32,6 +33,7 @@ function App() {
         <StaggeredWrapper component={<ChoosePlanSection titleData={plan} purchasePlans={plans} style={commonStyleProperties} />} delay={700} />
         <StaggeredWrapper component={<YourWork data={everywhere} style={commonStyleProperties} />} delay={800} />
         <StaggeredWrapper component={<ImagedHero data={percent} style={commonStyleProperties} image={element} reverse imageBigger/>} delay={900} />
+        <StaggeredWrapper component={<ImagedHero data={favorite} style={commonStyleProperties} image={apps} hasBackground={true} />} delay={1000} />
       </Box>
     </>
   )
