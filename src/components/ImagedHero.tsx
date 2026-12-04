@@ -17,13 +17,17 @@ type ImagedHeroProps = {
         };
         marginX: string;
     };
-    hasBackground?: boolean
+    hasBackground?: boolean,
+    imageBigger? : boolean
 }
-export default function ImagedHero({ reverse = false, image, data, style, hasBackground = false }: ImagedHeroProps) {
+export default function ImagedHero({ reverse = false, image, data, style, hasBackground = false, imageBigger = false }: ImagedHeroProps) {
     return (
         <Box sx={{
             backgroundColor: hasBackground ? cardColor.background : textColors.whiteVariant,
-            py: "2rem",
+            py: {
+                mobile: 10,
+                laptop: 15
+            },
         }}>
             <Box sx={{
                 display: "flex",
@@ -54,7 +58,7 @@ export default function ImagedHero({ reverse = false, image, data, style, hasBac
                         width : {
                             mobile : "80%",
                             tablet : "65%",
-                            laptop : "80%"
+                            laptop : imageBigger ? "100%" : "80%",
                         },
                     }} component={"img"} src={image} />
                 </Box>
