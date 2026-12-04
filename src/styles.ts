@@ -32,4 +32,8 @@ export const commonStyleProperties = {
 export const buttonStyles:React.CSSProperties = {
     textTransform : "none",
     borderRadius : "10px",
+    display : "flex",
+    alignItems : "center",
+    gap : "0.5rem",
+    justifyContent : "center",
 }

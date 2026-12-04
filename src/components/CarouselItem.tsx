@@ -1,7 +1,7 @@
 import { Box, Button, Typography } from "@mui/material";
 import type { planType } from "../types";
 import { buttonColors, cardColor, textColors } from "../theme/palette";
-import { buttonStyles } from "../styles";
+import { buttonEffectOnHover, buttonStyles } from "../styles";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 
 type CarouselItemProp = {
@@ -28,11 +28,10 @@ export default function CarouselItem({ data, isActive, onClick }: CarouselItemPr
             tablet : "0%"
           },
           flex : {
-            mobile : "0 0 95%",
+            mobile : "0 0 100%",
             tablet : "0 0 60%",
             laptop : "0 0 30%",
           },
-          marginX : 'auto',
       }}
     >
       <Box
@@ -114,6 +113,7 @@ export default function CarouselItem({ data, isActive, onClick }: CarouselItemPr
           ))}
         </Box>
         <Button
+          disabled={!isActive}
           sx={{
             ...buttonStyles,
             backgroundColor: isActive ? buttonColors.normal : null,
@@ -127,6 +127,7 @@ export default function CarouselItem({ data, isActive, onClick }: CarouselItemPr
               tablet: "60%",
               desktop: "50%",
             },
+            '&:hover' : buttonEffectOnHover
           }}
         >
           {data.actionLabel}
