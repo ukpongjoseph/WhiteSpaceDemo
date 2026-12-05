@@ -36,7 +36,7 @@ export default function ChoosePlanSection({ titleData, purchasePlans, style }: C
     const [isLowerThanLaptop] = useState<boolean>(handleWindowSize(window.innerWidth))
     const emblaCarouselOptions:EmblaOptionsType={
         active : isLowerThanLaptop,
-        loop : isLowerThanLaptop,
+        loop : !isLowerThanLaptop,
     }
     const [emblaRef] = useEmblaCarousel(emblaCarouselOptions)
     return (
@@ -76,6 +76,7 @@ export default function ChoosePlanSection({ titleData, purchasePlans, style }: C
                 <Box sx={{
                     display: "flex",
                     gap: 3,
+                    justifyContent : !isLowerThanLaptop ? "center" : null
                 }}>
                     {
                         purchasePlans.map((plan) => (

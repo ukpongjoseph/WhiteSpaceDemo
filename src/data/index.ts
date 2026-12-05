@@ -7,6 +7,9 @@ import {
 } from "../types/index";
 import LanguageIcon from "@mui/icons-material/Language";
 import CopyrightIcon from "@mui/icons-material/Copyright";
+import avatar from '../assets/Avater.png'
+import avatar2 from '../assets/Avater (2).png'
+import avatar3 from '../assets/Avater (3).png'
 
 export const navLinks: linkList[] = [
   { text: "Products" },
@@ -125,23 +128,23 @@ export const favorite: cardCommon = {
 
 export const client: testimonial[] = [
   {
-    title: "Distinguished Engineer/Fellow",
-    image: "",
-    name: "Joseph Aniekan BCH",
+    title: "Distinguished Engineer/Fellow with vast Experience in SE",
+    image: avatar2,
+    name: "Joseph Aniekan, BCH",
     intro:
       "WhiteSpace is desgined to be a collaboration tool for individuals and teams across  product/project development",
   },
   {
-    title: "Distinguished Engineer/Fellow",
-    image: "",
-    name: "Joseph Aniekan BCH",
+    title: "Distinguished Engineer/Fellow with vast Experience in SE",
+    image: avatar3,
+    name: "Joseph Aniekan, BCH",
     intro:
       "WhiteSpace is desgined to be a collaboration tool for individuals and teams across  product/project development",
   },
   {
-    title: "Distinguished Engineer/Fellow",
-    image: "",
-    name: "Joseph Aniekan BCH",
+    title: "Distinguished Engineer/Fellow with vast Experience in SE",
+    image: avatar,
+    name: "Joseph Aniekan, BCH",
     intro:
       "WhiteSpace is desgined to be a collaboration tool for individuals and teams across  product/project development",
   },
