@@ -4,7 +4,7 @@ import android from "../assets/android-logo 1.png";
 import windows from "../assets/windows-logo 1.png";
 import apple from "../assets/apple-black-logo 2.png";
 import { buttonColors, cardColor, textColors } from "../theme/palette";
-import { buttonStyles } from "../styles";
+import { buttonEffectOnHover, buttonStyles } from "../styles";
 import { ArrowForward } from "@mui/icons-material";
 
 type tryTodayProps = {
@@ -92,11 +92,12 @@ export default function TryToday({ data }: tryTodayProps) {
               backgroundColor: buttonColors.normal,
               ...buttonStyles,
               color: textColors.whiteVariant,
-              py: 1.5,
+              py: 2,
               px: {
                 mobile: 2,
                 laptop: 4,
               },
+              '&:hover' : buttonEffectOnHover
             }}
           >
             {data.actionLabel}

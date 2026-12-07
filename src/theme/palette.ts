@@ -15,5 +15,6 @@ export const cardColor = {
 export const textColors = {
     'whiteVariant' : '#FFFFFF',
     'blackVariant' : '#212529',
-    'activePlanVariant' : '#FFE492'
+    'activePlanVariant' : '#FFE492',
+    'greyVariant' : '#808080'
 }

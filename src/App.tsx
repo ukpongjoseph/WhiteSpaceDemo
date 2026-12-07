@@ -41,7 +41,7 @@ function App() {
         <StaggeredWrapper component={<ImagedHero data={favorite} style={commonStyleProperties} image={apps} hasBackground={true} />} delay={1100} />
         <StaggeredWrapper component={<ClientTestimonial data={client}/>} delay={1200}/>
         <StaggeredWrapper component={<TryToday data={tryUs} style={commonStyleProperties}/>} delay={1300}/>
-        <StaggeredWrapper component={<Footer style={commonStyleProperties} navigable={footerSeed} extras={footerTandC} marketing={todayTry}/>} delay={1400}/>
+        <StaggeredWrapper component={<Footer style={commonStyleProperties} navigables={footerSeed} extras={footerTandC} marketing={todayTry}/>} delay={1400}/>
       </Box>
     </>
   )

@@ -10,6 +10,7 @@ import CopyrightIcon from "@mui/icons-material/Copyright";
 import avatar from '../assets/Avater.png'
 import avatar2 from '../assets/Avater (2).png'
 import avatar3 from '../assets/Avater (3).png'
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 export const navLinks: linkList[] = [
   { text: "Products" },
@@ -195,6 +196,7 @@ export const footerTandC: linkList[] = [
   {
     startIcon: LanguageIcon,
     text: "English",
+    endIcon : KeyboardArrowDownIcon
   },
   {
     text: "Terms and Privacy",
