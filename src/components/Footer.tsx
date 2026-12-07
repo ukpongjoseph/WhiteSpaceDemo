@@ -6,6 +6,7 @@ import twitter from '../assets/Twitter.png'
 import facebook from '../assets/_x30_1._Facebook.png'
 import whitesapce from '../assets/Logo.png'
 import { buttonEffectOnHover, buttonStyles } from "../styles";
+import { ArrowForward } from "@mui/icons-material";
 
 type footerProp = {
   navigables: footerType[];
@@ -61,29 +62,44 @@ export default function Footer({
           {/* top */}
           <Box sx={{
             color: textColors.whiteVariant,
-            display: "flex",
-            flexDirection: {
-              mobile : "column",
-              laptop : "row"
+            display: "grid",
+            gridTemplateColumns: {
+              mobile: "1fr",
+              laptop: "1fr 2fr 1fr"
             },
-            gap: 4,
-            justifyContent : {
-              mobile : "center",
-              tablet : "flex-start",
-              laptop : "space-between"
+            gap: 8,
+            justifyContent: {
+              mobile: "center",
+              tablet: "flex-start",
+              laptop: "space-between"
             },
-            alignItems : [
-              
-            ]
+            alignItems: {
+              mobile: "center",
+              tablet: "flex-start"
+            },
+            textAlign: {
+              mobile: "center",
+              tablet: "start"
+            },
+            paddingBottom: "20px"
           }}>
 
             {/* logo */}
             <Box sx={{
               display: "flex",
               flexDirection: "column",
-              gap: 2
+              gap: 2,
+              width : {
+                tablet : "60%",
+                laptop : "80%"
+              }
             }}>
-              <Box component={"span"}><Box component={"img"} src={whitesapce} /></Box>
+              <Box component={"span"}><Box component={"img"} sx={{
+                width : {
+                  tablet : "300px",
+                  laptop : "auto"
+                }
+              }} src={whitesapce} /></Box>
               <Typography variant="body2">
                 Whitespace was created Lorem ipsum dolor sit amet consectetur adipisicing elit. Est ad facere vitae! Lorem, ipsum dolor.
               </Typography>
@@ -93,7 +109,12 @@ export default function Footer({
 
             {/* links */}
             <Box sx={{
-
+              display: "grid",
+              gap: 10,
+              gridTemplateColumns: {
+                mobile: "1fr",
+                laptop: "repeat(3, 1fr)"
+              }
             }}>
               {
                 navigables.map((navigable, index) =>
@@ -121,7 +142,11 @@ export default function Footer({
             <Box sx={{
               display: "flex",
               flexDirection: "column",
-              gap: 2
+              gap: 3,
+              width : {
+                tablet : "40%",
+                laptop : "100%"
+              }
             }}>
               <Typography variant="h5">{marketing.title}</Typography>
               <Typography variant="overline">{marketing.subtitle}</Typography>
@@ -134,8 +159,13 @@ export default function Footer({
                   mobile: 2,
                   laptop: 4,
                 },
-                '&:hover': buttonEffectOnHover
-              }}>{marketing.actionLabel}</Button>
+                '&:hover': buttonEffectOnHover,
+                alignSelf: {
+                  mobile: "center",
+                  tablet: "flex-start"
+                }
+              }}>{marketing.actionLabel}
+                <ArrowForward sx={{ color: textColors.whiteVariant }} /></Button>
             </Box>
 
           </Box>
@@ -179,6 +209,10 @@ export default function Footer({
               borderBottom: {
                 mobile: `1px solid ${textColors.greyVariant}`,
                 laptop: `0px solid ${textColors.greyVariant}`
+              },
+              gap: {
+                mobile: 4,
+                tablet: 0
               }
             }}>
               {
