@@ -30,8 +30,6 @@ type screenBreakPoint =
   | "largerDesktop";
 
 export default function Nav({ data, style }: NavProps) {
-
-
   // resolves breakPoint from screensize
   const handleScreenType: (size: number) => screenBreakPoint = (
     screenSize: number,
@@ -51,7 +49,6 @@ export default function Nav({ data, style }: NavProps) {
     return screenType;
   };
 
-
   // state
   const [screenType, setScreenType] = useState<screenBreakPoint>(() =>
     handleScreenType(window.innerWidth),
@@ -59,13 +56,12 @@ export default function Nav({ data, style }: NavProps) {
 
   // sets the appropraite breakPoint on render
   useEffect(() => {
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       setScreenType(handleScreenType(window.innerWidth));
-    });
+    }
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener("resize", () => {
-        handleScreenType(window.innerWidth);
-      });
+      window.removeEventListener("resize", handleResize);
     };
   }, [screenType]);
 
@@ -81,12 +77,12 @@ export default function Nav({ data, style }: NavProps) {
         <Box
           sx={[
             {
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                py: 2,
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              py: 2,
             },
-            ...(Array.isArray(style)?style :[style])
+            ...(Array.isArray(style) ? style : [style]),
           ]}
         >
           <Box component="span">
@@ -107,7 +103,10 @@ export default function Nav({ data, style }: NavProps) {
                 }}
               >
                 {data.map((link) => (
-                  <Box key={link.text} sx={{display : "flex", alignItems : "center"}}>
+                  <Box
+                    key={link.text}
+                    sx={{ display: "flex", alignItems: "center" }}
+                  >
                     <Box
                       sx={{
                         display: "flex",
@@ -118,7 +117,10 @@ export default function Nav({ data, style }: NavProps) {
                       component={"div"}
                     >
                       <Typography
-                        sx={{ color: textColors.whiteVariant, fontFamily : "'DM Sans', sans-serif"}}
+                        sx={{
+                          color: textColors.whiteVariant,
+                          fontFamily: "'DM Sans', sans-serif",
+                        }}
                         variant="subtitle2"
                       >
                         {link.text}

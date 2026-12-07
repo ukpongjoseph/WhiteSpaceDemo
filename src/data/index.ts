@@ -153,7 +153,7 @@ export const client: testimonial[] = [
 export const tryUs: cardCommon = {
   title: "Give us a try Today",
   subtitle:
-    "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Optio numquam quos odio nam vero alias soluta iure nostrum. ",
+    "Lorem, ipsum dolor sit amet consectetur. Optio numquam quos odio nam vero alias soluta iure nostrum adipisicing elit ",
   actionLabel: "Try Blacktyga",
 };
 

@@ -2,9 +2,7 @@ import { Box } from "@mui/material"
 import { animationKeyframe } from "./styles"
 
 type StaggeredWrapperProps = {
-    // component : React.ComponentType
     component : React.ReactElement
-    // style? : React.CSSProperties,
     delay? : number
 }
 

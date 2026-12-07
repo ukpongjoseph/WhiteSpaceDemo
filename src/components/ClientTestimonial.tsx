@@ -42,14 +42,19 @@ export default function ClientTestimonial({ data }: clientTestimonialProps) {
             <Typography variant="h2">What Our Clients Say</Typography>
             <Box ref={emblaRef} sx={{
                 width : "100%",
+                paddingLeft : {
+                    mobile : "3px",
+                    tablet : "7px",
+                    laptop : "0px"
+                }
             }}>
                 <Box sx={{
                     display: "flex",
                     gap: 4,
-                    justifyContent : !isLowerThanLaptop ? "center" : null
+                    justifyContent : !isLowerThanLaptop ? "center" : null,
                 }}>
                     {
-                        data.map((testimonial, index) => <TestimonialCard data={testimonial} index={index} />)
+                        data.map((testimonial, index) => <TestimonialCard key={index} data={testimonial} index={index} />)
                     }
                 </Box>
             </Box>

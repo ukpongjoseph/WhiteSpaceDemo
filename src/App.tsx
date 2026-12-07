@@ -1,7 +1,7 @@
 import './App.css'
 import { Box } from '@mui/material'
 import Nav from './components/Nav'
-import { hero, navLinks, project, work, extension, customize, plans, plan, everywhere, percent, favorite, client, tryUs } from './data'
+import { hero, navLinks, project, work, extension, customize, plans, plan, everywhere, percent, favorite, client, tryUs, footerSeed, footerTandC, todayTry } from './data'
 import { commonStyleProperties } from './styles'
 import StaggeredWrapper from './StaggeredWrapper'
 import Hero from './components/Hero'
@@ -14,6 +14,7 @@ import ChoosePlanSection from './components/ChoosePlanSection'
 import Sponsor from './components/Sponsors'
 import ClientTestimonial from './components/ClientTestimonial'
 import TryToday from './components/TryToday'
+import Footer from './components/Footer'
 
 
 function App() {
@@ -39,7 +40,8 @@ function App() {
         <StaggeredWrapper component={<Sponsor/>} delay={1000} />
         <StaggeredWrapper component={<ImagedHero data={favorite} style={commonStyleProperties} image={apps} hasBackground={true} />} delay={1100} />
         <StaggeredWrapper component={<ClientTestimonial data={client}/>} delay={1200}/>
-        <StaggeredWrapper component={<TryToday data={tryUs}/>} delay={1300}/>
+        <StaggeredWrapper component={<TryToday data={tryUs} style={commonStyleProperties}/>} delay={1300}/>
+        <StaggeredWrapper component={<Footer style={commonStyleProperties} navigable={footerSeed} extras={footerTandC} marketing={todayTry}/>} delay={1400}/>
       </Box>
     </>
   )

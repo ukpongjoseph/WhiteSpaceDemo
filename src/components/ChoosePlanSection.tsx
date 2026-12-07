@@ -80,7 +80,7 @@ export default function ChoosePlanSection({ titleData, purchasePlans, style }: C
                 }}>
                     {
                         purchasePlans.map((plan) => (
-                            <CarouselItem isActive={activePlan === plan.plan} data={plan} onClick={() => setActivePlan(plan.plan)} />
+                            <CarouselItem key={plan.plan} isActive={activePlan === plan.plan} data={plan} onClick={() => setActivePlan(plan.plan)} />
                         ))
                     }
                 </Box>

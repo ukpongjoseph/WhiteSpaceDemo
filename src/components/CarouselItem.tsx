@@ -91,6 +91,7 @@ export default function CarouselItem({ data, isActive, onClick }: CarouselItemPr
         >
           {data.planFeatures.map((plan) => (
             <Typography
+              key={plan.text}
               variant="overline"
               sx={{
                 display: "flex",
